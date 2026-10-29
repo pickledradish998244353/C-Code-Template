@@ -67,6 +67,15 @@ struct DSU {
             p[i] = i;
         }
     };
+    DSU() {
+    }
+    void init(int _n) {
+        n = _n;
+        p.resize(_n);
+        for (int i = 1; i < _n; ++i) {
+            p[i] = i;
+        }
+    }
 
     int find(int x) {
         if (p[x] != x) return p[x] = find(p[x]);
@@ -91,6 +100,17 @@ struct EDSU {
         }
     };
 
+    EDSU() {
+    }
+    void init(int _n) {
+        n = _n;
+        p.resize(_n);
+        sz.resize(_n);
+        for (int i = 1; i < _n; ++i) {
+            p[i] = i;
+            sz[i] = 1;
+        }
+    }
     int find(int x) {
         if (p[x] != x) return p[x] = find(p[x]);
         return p[x];
