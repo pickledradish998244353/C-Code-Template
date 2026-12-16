@@ -76,6 +76,7 @@ struct Fenwick {
     }
 
     ll query(int u) {
+        if (u <= 0) return 0;
         u = min(u, n - 1);
         ll ans = 0;
         for (int i = u; i; i -= lowbit(i)) ans += tr[i];
