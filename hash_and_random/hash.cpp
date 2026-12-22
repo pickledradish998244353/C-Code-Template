@@ -51,22 +51,26 @@ struct custom_hash {
 
     template <class T, class = void>
     struct is_iterable : false_type {};
+    template <class...>
+    struct make_void {
+        using type = void;
+    };
+    template <class... Ts>
+    using my_void_t = typename make_void<Ts...>::type;
+    template <class T, class = void>
+    struct is_iterable : false_type {};
     template <class T>
-    struct is_iterable<T, void_t<decltype(std::begin(declval<const T&>())), decltype(std::end(declval<const T&>()))>> : true_type {};
-
+    struct is_iterable<T, my_void_t<decltype(std::begin(declval<const T&>())), decltype(std::end(declval<const T&>()))>> : true_type {};
     template <class T, class = void>
     struct has_member_hash : false_type {};
     template <class T>
-    struct has_member_hash<T, void_t<decltype(declval<const T&>().hash())>> : true_type {};
-
+    struct has_member_hash<T, my_void_t<decltype(declval<const T&>().hash())>> : true_type {};
     template <class T, class = void>
     struct has_std_hash : false_type {};
     template <class T>
-    struct has_std_hash<T, void_t<decltype(std::hash<T>{}(declval<const T&>()))>> : true_type {};
-
+    struct has_std_hash<T, my_void_t<decltype(std::hash<T>{}(declval<const T&>()))>> : true_type {};
     template <class T>
     struct always_false : false_type {};
-
     template <class T>
     static uint64_t hash_val(const T& x) {
         // 用 remove_cv_t<remove_reference_t<T>> 而不是 decay_t，避免 int[N] 退化成指针后去哈希地址
@@ -153,15 +157,12 @@ struct custom_hash {
             static_assert(always_false<U>::value, "Type is not hashable: add hash() or specialize std::hash");
         }
     }
-
-    // 供自定义结构体一行组合多个字段
     template <class... Ts>
     static uint64_t hash_all(const Ts&... args) {
         uint64_t h = splitmix64(get_random());
         ((h = hash_mix(h, hash_val(args))), ...);
         return h;
     }
-
     template <class T>
     size_t operator()(const T& x) const {
         return static_cast<size_t>(hash_val(x));
