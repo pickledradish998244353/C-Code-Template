@@ -43,14 +43,10 @@ struct custom_hash {
     struct is_pair : false_type {};
     template <class T1, class T2>
     struct is_pair<pair<T1, T2>> : true_type {};
-
     template <class T>
     struct is_tuple : false_type {};
     template <class... Ts>
     struct is_tuple<tuple<Ts...>> : true_type {};
-
-    template <class T, class = void>
-    struct is_iterable : false_type {};
     template <class...>
     struct make_void {
         using type = void;
