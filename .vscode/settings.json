@@ -50,6 +50,9 @@
         "rules": {
             "macro": "#4EC9B0",
             "macro.constant": "#4EC9B0",
+            "variable": "#FFFFFF", // 普通变量（局部/全局）
+            "parameter": "#FFFFFF", // 函数参数
+            "property": "#FFFFFF", // 结构体/类成员变量
             "variable.readonly": "#4EC9B0",
             "entity.name.constant": "#4EC9B0"
         }
